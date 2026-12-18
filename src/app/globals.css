@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+/* ============================================================
+   AURELIA ESTATES — DESIGN SYSTEM
+   Anchored to a large-format property auction catalogue:
+   ivory laid paper, forest ink, champagne-gold hairline rules.
+   Colours: Deep Forest #0F2B26 · Champagne Gold #C9A66B · Warm Ivory #F6F1E7
+   Fonts:   Playfair Display · Manrope · DM Mono
+   ============================================================ */
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* --- Semantic tokens (theme-switchable) --- */
+:root {
+  --surface: #f6f1e7; /* Warm Ivory — the paper */
+  --surface-2: #ebe3d4;
+  --surface-3: #ded3c0;
+  --ink: #0f2b26; /* Deep Forest — the ink */
+  --ink-soft: #3c544e;
+  --ink-mute: #6b7a75; /* tinted neutral, never pure grey */
+  --line: rgba(15, 43, 38, 0.16);
+  --line-strong: rgba(15, 43, 38, 0.32);
+  --gold: #c9a66b;
+  --gold-soft: #dcc08e;
+  --gold-deep: #a8874f;
+  --glass: rgba(246, 241, 231, 0.72);
+  --glass-line: rgba(15, 43, 38, 0.1);
+  --shadow: 24 43 38;
+}
+
+[data-theme="dark"] {
+  --surface: #0a1f1b; /* forest-900 */
+  --surface-2: #0f2b26;
+  --surface-3: #163a33;
+  --ink: #f6f1e7;
+  --ink-soft: #cdd5d1;
+  --ink-mute: #94a49e;
+  --line: rgba(246, 241, 231, 0.16);
+  --line-strong: rgba(246, 241, 231, 0.34);
+  --glass: rgba(10, 31, 27, 0.68);
+  --glass-line: rgba(246, 241, 231, 0.14);
+  --shadow: 0 0 0;
+}
+
+/* --- Tailwind v4 theme: everything derives from the tokens above --- */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-gold: #c9a66b;
+  --color-gold-soft: #dcc08e;
+  --color-gold-pale: #f0e2c6;
+  --color-gold-deep: #a8874f;
+  --color-forest: #0f2b26;
+  --color-forest-700: #1b4038;
+  --color-forest-900: #0a1f1b;
+  --color-ivory: #f6f1e7;
+  --color-ivory-200: #ebe3d4;
+  --color-ivory-300: #d8cdb9;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+
+  --ease-catalogue: cubic-bezier(0.22, 0.68, 0.16, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--surface);
+  }
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.6s var(--ease-catalogue), color 0.6s var(--ease-catalogue);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: #c9a66b;
+    color: #0f2b26;
+  }
+  :focus-visible {
+    outline: 2px solid #c9a66b;
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  /* Slim catalogue scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--surface-2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c9a66b, #a8874f);
+    border: 3px solid var(--surface-2);
+    border-radius: 99px;
+  }
+}
+
+@layer components {
+  /* --- Tracked mono small caps: the voice of the catalogue --- */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .label-sm {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* --- Hairline gold rules (the catalogue's punctuation) --- */
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 166, 107, 0.9) 8%,
+      rgba(201, 166, 107, 0.9) 92%,
+      transparent
+    );
+  }
+  .rule-left {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201, 166, 107, 0.9), transparent);
+  }
+
+  /* --- Soft glassmorphism: navbar, filter bar, modals --- */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid var(--glass-line);
+  }
+
+  /* --- Gradient text on key headline words --- */
+  .text-gold-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #a8874f 0%,
+      #c9a66b 22%,
+      #f0e2c6 48%,
+      #c9a66b 72%,
+      #a8874f 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* --- Shifting gold gradient buttons --- */
+  .btn-gold {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #0f2b26;
+    background-image: linear-gradient(
+      100deg,
+      #a8874f 0%,
+      #c9a66b 24%,
+      #f0e2c6 48%,
+      #c9a66b 72%,
+      #a8874f 100%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 50%;
+    transition: background-position 0.8s var(--ease-catalogue), box-shadow 0.4s ease,
+      transform 0.35s var(--ease-catalogue);
+  }
+  .btn-gold:hover {
+    background-position: 100% 50%;
+    box-shadow: 0 12px 34px -14px rgba(201, 166, 107, 0.85);
+  }
+
+  .btn-outline {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    transition: border-color 0.4s ease, color 0.4s ease, background-color 0.4s ease;
+  }
+  .btn-outline:hover {
+    border-color: #c9a66b;
+    color: #c9a66b;
+  }
+
+  /* --- Warm golden light-leak glows --- */
+  .light-leak {
+    background:
+      radial-gradient(60% 55% at 78% 18%, rgba(201, 166, 107, 0.34), transparent 70%),
+      radial-gradient(50% 45% at 12% 82%, rgba(201, 166, 107, 0.16), transparent 72%);
+  }
+
+  /* --- Paper grain, so flat colour reads as stock --- */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  /* --- Gold gradient hairline border for cards --- */
+  .border-gold-hair {
+    position: relative;
+  }
+  .border-gold-hair::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+      160deg,
+      rgba(201, 166, 107, 0.75),
+      rgba(201, 166, 107, 0.08) 38%,
+      rgba(201, 166, 107, 0.06) 62%,
+      rgba(201, 166, 107, 0.55)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* --- Ripple --- */
+  .ripple-dot {
+    position: absolute;
+    border-radius: 999px;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.5);
+    animation: ripple 0.65s var(--ease-catalogue) forwards;
+    pointer-events: none;
+  }
+  @keyframes ripple {
+    to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* --- Marquee --- */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 42s linear infinite;
+  }
+  .marquee-group:hover .marquee-track,
+  .marquee-group[data-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* --- Dual-thumb price range --- */
+  .range-dual {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+    pointer-events: none;
+    margin: 0;
+  }
+  .range-dual::-webkit-slider-runnable-track {
+    height: 20px;
+    background: transparent;
+    border: none;
+  }
+  .range-dual::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #c9a66b;
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 10px rgba(15, 43, 38, 0.35);
+    cursor: grab;
+    transition: transform 0.2s ease;
+  }
+  .range-dual::-webkit-slider-thumb:active {
+    transform: scale(1.15);
+    cursor: grabbing;
+  }
+  .range-dual::-moz-range-track {
+    height: 20px;
+    background: transparent;
+    border: none;
+  }
+  .range-dual::-moz-range-thumb {
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #c9a66b;
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 10px rgba(15, 43, 38, 0.35);
+    cursor: grab;
+  }
+
+  .shimmer-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 166, 107, 0.55),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.6s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* --- Lenis recommended hooks --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* --- Respect reduced motion everywhere --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
